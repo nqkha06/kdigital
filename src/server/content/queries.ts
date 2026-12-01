@@ -67,34 +67,7 @@ export async function getServiceBySlug(slug: string) {
   };
 }
 
-/* ---------------------------------------------------------- Website mẫu */
-
-const templateSelect = {
-  id: true,
-  slug: true,
-  name: true,
-  industry: true,
-  summary: true,
-  layout: true,
-  accent: true,
-  priceFrom: true,
-  priceStatus: true,
-  code: true,
-  demoUrl: true,
-  featured: true,
-  category: { select: { slug: true, name: true } },
-  images: { orderBy: { sortOrder: "asc" as const }, take: 1, select: { url: true, alt: true } },
-} as const;
-
-export async function getTemplates() {
-  "use cache";
-  cacheTag("templates");
-  cacheLife("hours");
-  if (skipDb()) return [];
-  return db.template.findMany({ where: { isPublished: true }, orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: templateSelect });
-}
-
-export type TemplateCard = Awaited<ReturnType<typeof getTemplates>>[number];
+/* ------------------------------------------------- Tính năng tuỳ chọn */
 
 export async function getOptionalFeatures() {
   "use cache";
@@ -104,28 +77,7 @@ export async function getOptionalFeatures() {
   return db.optionalFeature.findMany({ where: { isActive: true }, orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: { key: true, name: true, description: true, priceType: true, price: true, priceStatus: true } });
 }
 
-export async function getTemplateCategoriesInUse() {
-  "use cache";
-  cacheTag("templates");
-  cacheLife("hours");
-  if (skipDb()) return [];
-  return db.templateCategory.findMany({
-    where: { templates: { some: { isPublished: true } } },
-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-    select: { slug: true, name: true },
-  });
-}
-
-export async function getTemplateBySlug(slug: string) {
-  "use cache";
-  cacheTag("templates", `template:${slug}`);
-  cacheLife("hours");
-  if (skipDb()) return null;
-  return db.template.findFirst({
-    where: { slug, isPublished: true },
-    include: { category: { select: { slug: true, name: true } }, images: { orderBy: { sortOrder: "asc" } } },
-  });
-}
+/* Website mẫu: xem src/server/content/templates.ts */
 
 /* --------------------------------------------------------------- Dự án */
 

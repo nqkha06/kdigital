@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
-import { upcomingTemplates } from "@/content/upcoming-templates";
 import { routableTools } from "@/features/pdf-tools/catalog";
 import { getSitemapData } from "@/server/content/queries";
 
@@ -32,7 +31,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticPaths.map((p) => ({ url: url(p.path), changeFrequency: p.changeFrequency, priority: p.priority })),
     ...routableTools.map((t) => ({ url: url(`/tools/${t.slug}`), changeFrequency: "yearly" as const, priority: 0.5 })),
-    ...upcomingTemplates.map((template) => ({ url: url(`/templates/${template.slug}`), changeFrequency: "monthly" as const, priority: 0.6 })),
     ...data.services.map((s) => ({ url: url(`/services/${s.slug}`), lastModified: s.updatedAt, priority: 0.8 })),
     ...data.templates.map((t) => ({ url: url(`/templates/${t.slug}`), lastModified: t.updatedAt, priority: 0.6 })),
     ...data.projects.map((p) => ({ url: url(`/projects/${p.slug}`), lastModified: p.updatedAt, priority: 0.6 })),

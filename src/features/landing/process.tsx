@@ -1,28 +1,22 @@
+import { Container, SectionHeader } from "@/components/ui/section";
 import { homepageProcessSteps } from "@/content/home";
-import { LpContainer, LpHeading } from "./primitives";
 
+/** Quy trình làm việc — các bước thật sự nối tiếp nhau nên được đánh số. */
 export function Process() {
   return (
-    <section aria-labelledby="process-title" className="border-t border-border bg-surface py-20 sm:py-28">
-      <LpContainer className="grid gap-9 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1fr)] lg:gap-20">
-        <div>
-          <LpHeading id="process-title" className="max-w-[13ch]">Cách chúng ta làm việc</LpHeading>
-          <p className="mt-5 max-w-[42ch] leading-relaxed text-muted-foreground">
-            Từng bước được trao đổi rõ ràng, từ nhu cầu ban đầu đến khi bàn giao.
-          </p>
-        </div>
-        <ol className="min-w-0 border-t border-border">
+    <section aria-labelledby="process-title" className="py-16 sm:py-24">
+      <Container>
+        <SectionHeader id="process-title" title="Cách chúng ta làm việc" lede="Mỗi bước đều được trao đổi và xác nhận trước khi sang bước tiếp theo." />
+        <ol className="mt-10 grid border-t border-heading sm:mt-14 sm:grid-cols-2 lg:grid-cols-5">
           {homepageProcessSteps.map((step, index) => (
-            <li key={step.title} className="grid gap-2 border-b border-border py-5 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-5 sm:py-6">
-              <span className="font-display text-2xl font-semibold tabular-nums text-primary">{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="text-lg font-semibold text-heading">{step.title}</h3>
-                <p className="mt-1.5 max-w-[58ch] text-[0.9375rem] leading-relaxed text-muted-foreground">{step.body}</p>
-              </div>
+            <li key={step.title} className="border-b border-border py-6 sm:pr-6 lg:border-b-0 lg:border-r lg:px-5 lg:py-8 lg:first:pl-0 lg:last:border-r-0">
+              <span className="font-display text-sm font-semibold tabular-nums text-primary">Bước {index + 1}</span>
+              <h3 className="mt-3 text-lg font-semibold text-heading">{step.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{step.body}</p>
             </li>
           ))}
         </ol>
-      </LpContainer>
+      </Container>
     </section>
   );
 }

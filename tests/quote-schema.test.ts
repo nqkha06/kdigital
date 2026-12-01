@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { quoteSchema } from "../src/features/leads/schemas";
 
-const valid = { fullName: "Nguyễn Minh", email: "minh@example.com", templateSlug: "kien-truc-noi-that", customization: "standard", features: ["content-page"], message: "", startedAt: Date.now(), website: "" };
+const valid = { fullName: "Nguyễn Minh", email: "minh@example.com", templateSlug: "nep-wear", customization: "standard", features: ["content-page"], message: "", startedAt: Date.now(), website: "" };
 
 test("ignores a forged price sent by the browser", () => {
   const result = quoteSchema.parse({ ...valid, price: 1, estimatedPrice: 1 });

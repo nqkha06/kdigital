@@ -41,7 +41,7 @@ function MobileNavInner({ pathname, services }: { pathname: string | null; servi
         <button
           type="button"
           aria-label="Mở menu"
-          className="inline-flex size-10 items-center justify-center rounded-md text-heading hover:bg-surface-2 xl:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-md text-heading hover:bg-surface-2 lg:hidden"
         >
           <Menu className="size-5" aria-hidden />
         </button>
@@ -97,6 +97,9 @@ function MobileNavInner({ pathname, services }: { pathname: string | null; servi
         <div className="flex items-center gap-3 border-t border-border p-5">
           <Button asChild className="flex-1">
             <Link href="/quote">Nhận báo giá</Link>
+          </Button>
+          <Button asChild variant="secondary" className="flex-1">
+            <Link href="/contact">Liên hệ</Link>
           </Button>
           <ThemeToggle />
         </div>

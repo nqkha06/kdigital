@@ -115,13 +115,19 @@ prisma/
 ## Design system
 
 Token màu, chữ, bo góc, bóng đổ nằm trong `src/app/globals.css` (`:root` cho light, `.dark` cho dark).
-Dùng qua class Tailwind: `bg-background`, `bg-surface`, `text-heading`, `text-muted-foreground`, `bg-primary`, `bg-navy`, `text-display`, `text-h2`, `text-h3`, `text-lede`, `rounded-xl`, `shadow-soft`, `shadow-lift`.
+Dùng qua class Tailwind: `bg-background`, `bg-surface`, `bg-stage` (nền đặt ảnh sản phẩm), `text-heading`, `text-muted-foreground`, `bg-primary`, `bg-navy`,
+thang chữ `text-display-xl`, `text-display`, `text-h2`, `text-h3`, `text-lede`, `text-caption` (Bricolage Grotesque cho tiêu đề, Be Vietnam Pro cho nội dung), `shadow-frame`, `shadow-lift`.
+
+- Bố cục: `Container` rộng tối đa 1320px (lề 20/32/40px), lưới 12 cột; `Section` cách dọc 64/96px (`compact` 48/64px); `SectionHeader` tiêu đề trái, đoạn dẫn phải.
+- Nút (`components/ui/button.tsx`): `primary` (một hành động chính mỗi khu vực), `dark`, `secondary`, `ghost`, `inverse*`, `link`; cao 36/44/52px, bo 8px.
+- Phân cách bằng đường kẻ mảnh thay vì thẻ lồng nhau; bóng chỉ cho lớp nổi (menu, dialog, khung thiết bị). Ảnh website đặt trong `BrowserFrame` / `PhoneFrame` trên nền `stage` (`features/templates/frames.tsx`).
+- Breakpoint mặc định của Tailwind: `sm` 640, `md` 768, `lg` 1024 (menu desktop bật từ `lg`), `xl` 1280.
 
 - Light mode là mặc định; dark mode bật bằng nút trên header (lưu ở `localStorage: kd-theme`).
 - Tôn trọng `prefers-reduced-motion`: animation hero hiển thị ngay trạng thái cuối.
 
 ## Nguyên tắc nội dung
 
-- Không dùng số liệu, khách hàng hay dự án giả. `content/projects.ts` để trống; `/projects` chỉ hiển thị case study đã ra mắt từ bảng `Project`. Tầng Nắng Studio, Nếp Wear, Oak & Home và Lumora Studio được trưng bày trong `/templates` bằng ảnh chụp từ các ứng dụng Next.js độc lập, tách khỏi dữ liệu dự án khách hàng. Xem `docs/tang-nang-studio-showcase.md`, `docs/nep-wear-showcase.md`, `docs/oak-home-showcase.md` và `docs/lumora-showcase.md` về nguồn ảnh và giới hạn của từng bản xem trước.
-- Website mẫu trong `content/templates.ts` là mẫu do KDigital tự thiết kế, không phải dự án khách hàng.
+- Không dùng số liệu, khách hàng hay dự án giả. `content/projects.ts` để trống; `/projects` chỉ hiển thị case study đã ra mắt từ bảng `Project`. Tầng Nắng Studio, Nếp Wear, Oak & Home và Lumora Studio được trưng bày trong `/templates` bằng ảnh chụp từ các ứng dụng Next.js độc lập, tách khỏi dữ liệu dự án khách hàng (dữ liệu nằm trong bảng `Template`, xem `docs/website-templates.md`). Xem `docs/tang-nang-studio-showcase.md`, `docs/nep-wear-showcase.md`, `docs/oak-home-showcase.md` và `docs/lumora-showcase.md` về nguồn ảnh và giới hạn của từng bản xem trước.
+- Website mẫu (bảng `Template`, quản lý ở Admin › Website mẫu) là mẫu do KDigital tự thiết kế, không phải dự án khách hàng. Database là nguồn dữ liệu duy nhất; dữ liệu khởi tạo nằm trong `prisma/seed-data/templates.ts` và chỉ dùng khi seed.
 - Giá để `null` khi chưa xác nhận → UI hiển thị "Báo giá theo phạm vi".

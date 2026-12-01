@@ -21,4 +21,4 @@ Tên database phải chứa chữ `test` — helper từ chối xoá dữ liệu
 
 `tests/setup.ts` luôn đặt khoá API giả và tắt worker, nên test không bao giờ gọi nhà cung cấp AI thật.
 
-> Lưu ý: hiện `prisma migrate deploy` trên database **mới tinh** lỗi ở `20261121090000_template_catalog_pricing` (migration này sửa bảng `Template` nhưng bảng đó được tạo ở `20261122000000_content`, có tên xếp sau). Cần đổi tên ba migration `20261121090000…`, `…091000…`, `…092000…` thành mốc sau `20261122000000` trước khi tạo database mới.
+> Ba migration từng xếp sai thứ tự (`20261121090000…`, `…091000…`, `…092000…`) đã được đổi tên thành `2026112201…`. Database đã chạy tên cũ được sửa tự động bởi `scripts/repair-migration-names.mjs` (chạy trước `npm run db:migrate` / `npm run db:deploy`).

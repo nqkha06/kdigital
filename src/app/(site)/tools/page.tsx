@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { LpContainer } from "@/features/landing/primitives";
+import { Container } from "@/components/ui/section";
 import { Breadcrumbs } from "@/components/marketing/page-header";
 import { tools } from "@/features/pdf-tools/catalog";
 import { ToolsDirectory } from "@/features/pdf-tools/ui/directory";
@@ -15,7 +15,7 @@ export default function ToolsPage() {
   const ready = tools.filter((t) => t.status === "ready");
   const browser = ready.filter((t) => t.engine === "browser").length;
   return (
-    <LpContainer className="pb-24 pt-10 sm:pt-14">
+    <Container className="pb-24 pt-10 sm:pt-14">
       <Breadcrumbs items={[{ label: "Công cụ", href: "/tools" }]} />
       <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
         <h1 className="font-display text-[clamp(2.25rem,1.4rem+3.4vw,4rem)] font-semibold leading-[1.02] tracking-[-0.04em] lg:col-span-8">
@@ -28,6 +28,6 @@ export default function ToolsPage() {
       <div className="mt-10">
         <ToolsDirectory />
       </div>
-    </LpContainer>
+    </Container>
   );
 }

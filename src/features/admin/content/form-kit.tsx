@@ -21,12 +21,21 @@ export function CrudForm({
   action,
   children,
   submitLabel = "Lưu thay đổi",
+  submitValue,
+  secondary,
+  footer,
   className,
   onSuccess,
 }: {
   action: (prev: CrudState, formData: FormData) => Promise<CrudState>;
   children: React.ReactNode;
   submitLabel?: string;
+  /** Giá trị trường `intent` gửi kèm nút chính (ví dụ "publish"). */
+  submitValue?: string;
+  /** Nút gửi phụ, ví dụ "Lưu nháp" (intent = value). */
+  secondary?: { label: string; value: string };
+  /** Nội dung thêm ở thanh lưu (trạng thái, liên kết xem trước). */
+  footer?: React.ReactNode;
   className?: string;
   onSuccess?: () => void;
 }) {
@@ -42,10 +51,16 @@ export function CrudForm({
       <form action={formAction} noValidate className={cn("flex flex-col gap-6", className)}>
         {children}
         <div className="sticky bottom-0 -mx-1 flex flex-wrap items-center gap-4 border-t border-border bg-background/95 px-1 py-4 backdrop-blur">
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" disabled={pending} {...(submitValue ? { name: "intent", value: submitValue } : {})}>
             {pending && <Loader2 className="animate-spin" aria-hidden />}
             {pending ? "Đang lưu…" : submitLabel}
           </Button>
+          {secondary && (
+            <Button type="submit" variant="secondary" disabled={pending} name="intent" value={secondary.value}>
+              {secondary.label}
+            </Button>
+          )}
+          {footer}
           <p aria-live="polite" className="text-sm">
             {state?.ok ? (
               <span className="inline-flex items-center gap-1.5 text-success">

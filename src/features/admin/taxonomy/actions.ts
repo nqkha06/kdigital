@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { db } from "@/server/db";
+import { templateSearchText } from "@/lib/search-text";
 import { auditContent, authorizeAction, formObject, invalid, isDenied, refreshContent, uniqueError, zf, type CrudState } from "../content/server";
 
 /* ----------------------------------------------------- Danh mục website mẫu */
@@ -24,6 +25,11 @@ export async function saveTemplateCategory(_prev: CrudState, formData: FormData)
   try {
     const row = id ? await db.templateCategory.update({ where: { id }, data }) : await db.templateCategory.create({ data });
     await auditContent(user, id ? "updated" : "created", "TemplateCategory", row.id, { slug: data.slug });
+    if (id) {
+      // Tên danh mục là một phần của chữ tìm kiếm của mẫu.
+      const templates = await db.template.findMany({ where: { categoryId: id }, select: { id: true, name: true, industry: true, summary: true, code: true } });
+      for (const t of templates) await db.template.update({ where: { id: t.id }, data: { searchText: templateSearchText({ ...t, categoryName: row.name }) } });
+    }
   } catch (error) {
     return uniqueError(error, "slug", "Slug này đã được dùng.") ?? { ok: false, message: "Không lưu được. Vui lòng thử lại." };
   }

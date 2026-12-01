@@ -7,7 +7,8 @@ import { FinalCta } from "@/features/landing/final-cta";
 import { Hero } from "@/features/landing/hero";
 import { Pricing } from "@/features/landing/pricing";
 import { Process } from "@/features/landing/process";
-import { TemplateShowcase } from "@/features/landing/template-showcase";
+import { TemplateCategories } from "@/features/landing/categories";
+import { FeaturedTemplates } from "@/features/landing/featured-templates";
 import { getSettings } from "@/server/content/settings";
 
 export const metadata: Metadata = {
@@ -20,7 +21,8 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <TemplateShowcase />
+      <FeaturedTemplates />
+      <TemplateCategories />
       <Pricing />
       <Process />
       <Faq />

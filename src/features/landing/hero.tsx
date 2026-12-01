@@ -1,13 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
-import { nepWear, oakHome } from "@/content/upcoming-templates";
-import { BrowserFrame, LpContainer, Shot } from "./primitives";
+import { cn } from "@/lib/utils";
+import { getFeaturedTemplates, type TemplateImageView } from "@/server/content/templates";
 
-export function Hero() {
+/**
+ * Hero trang chủ — giữ nguyên thiết kế đã duyệt (nền xanh, hai ảnh chụp nghiêng).
+ * Thông điệp chung, không gắn với mẫu nào; hai ảnh là ảnh đại diện của hai mẫu nổi bật đầu tiên
+ * (đánh dấu "Nổi bật" và thứ tự trong Admin › Website mẫu). Đổi mẫu trưng bày không cần sửa code.
+ */
+export async function Hero() {
+  const [primary, secondary] = await getFeaturedTemplates(2);
+  const primaryShot = primary?.cover ?? null;
+  const secondaryShot = secondary?.cover ?? null;
+
   return (
     <section aria-labelledby="hero-title" className="border-b border-border bg-[#f7f7f4] dark:bg-background">
-      <LpContainer className="min-w-0 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-12 lg:pb-14">
+      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 min-w-0 pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-12 lg:pb-14">
         <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.19em] text-heading sm:text-xs">
           <span className="size-2.5 shrink-0 rounded-full bg-primary" aria-hidden />
           KDigital · Thiết kế website
@@ -42,33 +53,37 @@ export function Hero() {
         </div>
 
         <div className="relative mt-10 h-[500px] overflow-hidden rounded-[18px] bg-[#2447f5] text-white sm:mt-12 sm:h-[520px] lg:mt-8 lg:h-[465px]">
-          <div className="relative z-10 max-w-[270px] px-7 pt-8 sm:max-w-[330px] sm:px-10 sm:pt-10 lg:max-w-[430px] lg:px-14 lg:pt-12">
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/75 sm:text-xs">Mẫu website nổi bật</p>
+          <div className="relative z-10 max-w-[270px] px-7 pt-8 sm:max-w-[330px] sm:px-10 sm:pt-10 lg:max-w-[470px] lg:px-14 lg:pt-12">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/75 sm:text-xs">Website dành cho bạn</p>
             <p className="mt-8 font-display text-[clamp(2.3rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.045em] sm:mt-10 lg:mt-12">
-              Khám phá Nếp Wear.
+              Khởi đầu cho <span className="whitespace-nowrap">thương hiệu</span> <span className="whitespace-nowrap">của bạn.</span>
             </p>
-            <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base">Một cách thể hiện thương hiệu thời trang trên website bán hàng.</p>
+            <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base">Lựa chọn thiết kế phù hợp và đưa doanh nghiệp của bạn lên môi trường số.</p>
           </div>
 
-          <Link
-            href={`/templates/${nepWear.slug}`}
-            aria-label="Xem mẫu website Nếp Wear"
-            className="absolute top-[310px] left-[5%] z-0 w-[114%] -rotate-[5deg] transition-transform hover:-rotate-[3deg] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white sm:top-[310px] sm:left-[27%] sm:w-[90%] lg:top-[90px] lg:left-[42%] lg:w-[66%]"
-          >
-            <BrowserFrame address="Nếp Wear · Website mẫu" className="border-white/20 shadow-[0_16px_45px_rgba(8,15,32,0.22)]">
-              <Shot src={nepWear.screenshots.homeDesktop} alt="Giao diện mẫu website thời trang Nếp Wear" sizes="(min-width: 1024px) 850px, (min-width: 640px) 90vw, 114vw" aspect="aspect-[16/10]" priority scrollable={false} />
-            </BrowserFrame>
-          </Link>
+          {primary && primaryShot && (
+            <Link
+              href={`/templates/${primary.slug}`}
+              aria-label={`Xem mẫu website ${primary.name}`}
+              className="absolute top-[310px] left-[5%] z-0 w-[114%] -rotate-[5deg] transition-transform hover:-rotate-[3deg] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white sm:top-[310px] sm:left-[27%] sm:w-[90%] lg:top-[90px] lg:left-[42%] lg:w-[66%]"
+            >
+              <BrowserFrame address={`${primary.name} · Website mẫu`} className="border-white/20 shadow-[0_16px_45px_rgba(8,15,32,0.22)]">
+                <Shot image={primaryShot} alt={primaryShot.alt} sizes="(min-width: 1024px) 850px, (min-width: 640px) 90vw, 114vw" priority />
+              </BrowserFrame>
+            </Link>
+          )}
 
-          <Link
-            href={`/templates/${oakHome.slug}`}
-            aria-label="Xem trang sản phẩm mẫu Oak & Home"
-            className="absolute top-[390px] left-[55%] z-20 w-[74%] rotate-[7deg] transition-transform hover:rotate-[5deg] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white sm:top-[390px] sm:left-[62%] sm:w-[52%] lg:top-[295px] lg:left-[75%] lg:w-[37%]"
-          >
-            <BrowserFrame address="Oak & Home · Sản phẩm" className="border-white/20 shadow-[0_16px_45px_rgba(8,15,32,0.22)]">
-              <Shot src={oakHome.screenshots.productDesktop} alt="Giao diện chi tiết sản phẩm Oak & Home" sizes="(min-width: 1024px) 480px, (min-width: 640px) 52vw, 74vw" aspect="aspect-[16/10]" scrollable={false} />
-            </BrowserFrame>
-          </Link>
+          {secondary && secondaryShot && (
+            <Link
+              href={`/templates/${secondary.slug}`}
+              aria-label={`Xem mẫu website ${secondary.name}`}
+              className="absolute top-[390px] left-[55%] z-20 w-[74%] rotate-[7deg] transition-transform hover:rotate-[5deg] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white sm:top-[390px] sm:left-[62%] sm:w-[52%] lg:top-[295px] lg:left-[75%] lg:w-[37%]"
+            >
+              <BrowserFrame address={`${secondary.name} · Website mẫu`} className="border-white/20 shadow-[0_16px_45px_rgba(8,15,32,0.22)]">
+                <Shot image={secondaryShot} alt={secondaryShot.alt} sizes="(min-width: 1024px) 480px, (min-width: 640px) 52vw, 74vw" />
+              </BrowserFrame>
+            </Link>
+          )}
         </div>
 
         <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -77,7 +92,31 @@ export function Hero() {
             Xem tất cả website mẫu <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </div>
-      </LpContainer>
+      </div>
     </section>
+  );
+}
+
+function BrowserFrame({ address, children, className }: { address: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("overflow-hidden rounded-[14px] border bg-surface dark:border-white/10", className)}>
+      <div className="flex h-8 items-center gap-3 border-b px-3 border-border dark:border-white/10">
+        <span className="flex gap-1.5" aria-hidden>
+          <span className="size-2 rounded-full bg-[#e5e7eb] dark:bg-white/20" />
+          <span className="size-2 rounded-full bg-[#e5e7eb] dark:bg-white/20" />
+        </span>
+        <span className="mx-auto truncate rounded-md bg-surface-2 px-3 py-0.5 text-[11px] text-muted-foreground dark:bg-white/5">{address}</span>
+        <span className="w-6" aria-hidden />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Shot({ image, alt, sizes, priority = false }: { image: TemplateImageView; alt: string; sizes: string; priority?: boolean }) {
+  return (
+    <div className="relative overflow-hidden bg-surface-2 aspect-[16/10]" style={{ ["--lp-scroll-duration" as string]: "6s" }}>
+      <Image src={image.url} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+    </div>
   );
 }

@@ -38,11 +38,18 @@ enum PricingGroup {
   TRAFFIC
 }
 
-enum TemplateLayout {
-  editorial
-  storefront
-  booking
-  product
+enum TemplateImageKind {
+  /// Ảnh đại diện (màn hình đầu trang). Một ảnh cho mỗi thiết bị.
+  COVER
+  /// Ảnh chụp toàn trang để cuộn xem.
+  FULL_PAGE
+  /// Ảnh một trang/khối bên trong mẫu (gallery).
+  SCREEN
+}
+
+enum ImageDevice {
+  DESKTOP
+  MOBILE
 }
 
 enum LeadType {
@@ -245,7 +252,7 @@ model TemplateCategory {
   updatedAt DateTime   @updatedAt
 }
 
-/// Website mẫu do KDigital thiết kế (không phải dự án khách hàng).
+/// Website mẫu do KDigital thiết kế (không phải dự án khách hàng). Nguồn dữ liệu duy nhất cho kho mẫu.
 model Template {
   id             String           @id @default(cuid())
   code           String?          @unique @db.VarChar(24)
@@ -256,9 +263,8 @@ model Template {
   industry       String           @db.VarChar(120)
   summary        String           @db.VarChar(300)
   description    String           @db.Text
-  layout         TemplateLayout   @default(editorial)
-  /// Màu nhấn hex cho ảnh sơ đồ khi chưa có ảnh chụp.
-  accent         String           @db.VarChar(9)
+  /// Nhãn mức hoàn thiện hiển thị công khai, ví dụ "Website mẫu hoàn thiện".
+  stageLabel     String?          @db.VarChar(60)
   pages          String[]
   features       String[]
   /// VND; null = báo giá theo yêu cầu.
@@ -266,6 +272,11 @@ model Template {
   priceStatus    PriceStatus      @default(PROPOSED)
   customizationScope String[]     @default([])
   deliveryNotes  String?          @db.Text
+  /// Ghi chú về bản xem trước: dữ liệu minh hoạ, giới hạn chức năng.
+  previewNote    String?          @db.Text
+  sourceLabel    String?          @db.VarChar(80)
+  sourceUrl      String?          @db.VarChar(255)
+  sourceNote     String?          @db.VarChar(600)
   sourceProductRef String?        @db.VarChar(80)
   demoUrl        String?          @db.VarChar(255)
   featured       Boolean          @default(false)
@@ -274,7 +285,11 @@ model Template {
   seoTitle       String?          @db.VarChar(120)
   seoDescription String?          @db.VarChar(300)
   sortOrder      Int              @default(0)
-  isPublished    Boolean          @default(true)
+  /// false = bản nháp (chỉ xem trước trong Admin).
+  isPublished    Boolean          @default(false)
+  publishedAt    DateTime?
+  /// Chữ thường không dấu (tên, ngành, danh mục, tóm tắt) để tìm kiếm; cập nhật khi lưu.
+  searchText     String           @default("") @db.Text
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
 
@@ -323,12 +338,18 @@ model FaqEntry {
 }
 
 model TemplateImage {
-  id         String   @id @default(cuid())
+  id         String            @id @default(cuid())
   templateId String
-  template   Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
-  url        String   @db.VarChar(500)
-  alt        String   @db.VarChar(200)
-  sortOrder  Int      @default(0)
+  template   Template          @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  url        String            @db.VarChar(500)
+  alt        String            @db.VarChar(200)
+  /// Tên trang/khối hiển thị dưới ảnh, ví dụ "Chi tiết sản phẩm".
+  label      String            @default("") @db.VarChar(80)
+  kind       TemplateImageKind @default(SCREEN)
+  device     ImageDevice       @default(DESKTOP)
+  width      Int?
+  height     Int?
+  sortOrder  Int               @default(0)
 
   @@index([templateId, sortOrder])
 }

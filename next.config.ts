@@ -19,6 +19,8 @@ const csp = [
   `img-src 'self' data: blob:${r2PublicUrl ? ` ${r2PublicUrl.origin}` : ""}`,
   "font-src 'self' data:",
   `connect-src 'self' blob: data:${isDev ? " ws: wss:" : ""}`,
+  // Trình xem /templates/[slug]/demo nhúng link demo https do Admin nhập.
+  "frame-src 'self' https:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

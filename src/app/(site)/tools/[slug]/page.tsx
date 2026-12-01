@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Monitor, Server } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/marketing/page-header";
-import { LpContainer } from "@/features/landing/primitives";
+import { Container } from "@/components/ui/section";
 import { categories, getTool, routableTools, toolHref, tools } from "@/features/pdf-tools/catalog";
 import { ToolIcon } from "@/features/pdf-tools/icons";
 import { ToolMount } from "@/features/pdf-tools/registry";
@@ -36,7 +36,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
   const browser = t.engine === "browser";
 
   return (
-    <LpContainer className="pb-24 pt-10 sm:pt-12">
+    <Container className="pb-24 pt-10 sm:pt-12">
       <Breadcrumbs items={[{ label: "Công cụ", href: "/tools" }, { label: t.name, href: `/tools/${t.slug}` }]} />
       <header className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-start gap-4">
@@ -80,6 +80,6 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
           </Link>
         </section>
       )}
-    </LpContainer>
+    </Container>
   );
 }

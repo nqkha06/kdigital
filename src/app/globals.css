@@ -27,37 +27,37 @@
 }
 
 /*
- * KDigital design tokens
- * Light: nền trung tính, mực trầm và xanh KDigital cho hành động.
+ * KDigital design system — tokens
+ * Nền trắng lạnh, mực navy KDigital, một màu hành động (xanh logo). Ảnh sản phẩm đặt trên "stage" xám nhạt.
+ * Bán kính: điều khiển 8px, khung ảnh 12px, chip lọc tròn. Bóng chỉ dùng cho lớp nổi (menu, dialog).
  */
 :root {
-  --background: #fafaf9;
+  --background: #fbfbfc;
   --surface: #ffffff;
-  --surface-2: #f2f4f8;
-  --foreground: #2b3445;
-  --heading: #0b1730;
-  --muted-foreground: #64748b;
-  --border: #e6e9ef;
-  --border-strong: #cfd6e2;
+  --surface-2: #f2f4f7;
+  --stage: #eef0f4;
+  --foreground: #2c3446;
+  --heading: #0a1124;
+  --muted-foreground: #5f6b80;
+  --border: #e3e6ec;
+  --border-strong: #c9cfd9;
 
   --primary: #2447f5;
-  --primary-hover: #1939d1;
+  --primary-hover: #1a37d6;
   --primary-foreground: #ffffff;
-  --primary-soft: #eaf0ff;
+  --primary-soft: #ecf0ff;
 
-  --navy: #0b1730;
-  --navy-foreground: #e8ecf4;
+  --navy: #0a1124;
+  --navy-foreground: #e6eaf3;
 
   --success: #127a52;
   --danger: #c2362b;
 
   --ring: #2447f5;
-  --radius: 10px;
+  --radius: 8px;
 
-  /* Nền xanh rất nhạt tạo nhịp màu giữa các section. */
-  --tint: #f0f4fb;
+  --tint: #f2f4f7;
 
-  /* Màu phụ theo nhóm nội dung (mỗi dịch vụ một màu). fg đủ tương phản cho chữ nhỏ trên nền soft. */
   --tone-blue: #2447f5;
   --tone-blue-soft: #e6edff;
   --tone-teal: #0b8a7f;
@@ -72,29 +72,30 @@
 }
 
 .dark {
-  --background: #0a1020;
-  --surface: #10182b;
-  --surface-2: #172239;
-  --foreground: #d4dbea;
-  --heading: #f4f6ff;
-  --muted-foreground: #99a7bd;
-  --border: #26334d;
-  --border-strong: #394966;
+  --background: #090f1d;
+  --surface: #0f1729;
+  --surface-2: #162036;
+  --stage: #121b2f;
+  --foreground: #d3d9e6;
+  --heading: #f3f5fb;
+  --muted-foreground: #97a3b8;
+  --border: #243049;
+  --border-strong: #37445f;
 
   --primary: #8299ff;
   --primary-hover: #a0b2ff;
   --primary-foreground: #07112b;
-  --primary-soft: #1b2b5d;
+  --primary-soft: #1a2858;
 
-  --navy: #101a33;
-  --navy-foreground: #e8ecf4;
+  --navy: #0d1528;
+  --navy-foreground: #e6eaf3;
 
   --success: #3fbf8a;
   --danger: #f0786e;
 
   --ring: #8299ff;
 
-  --tint: #111d36;
+  --tint: #10192c;
 
   --tone-blue: #7d9bff;
   --tone-blue-soft: #16244a;
@@ -113,6 +114,7 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-stage: var(--stage);
   --color-foreground: var(--foreground);
   --color-heading: var(--heading);
   --color-muted-foreground: var(--muted-foreground);
@@ -144,25 +146,31 @@
   /* Font tiêu đề lớn (landing, logo). Có đủ dấu tiếng Việt. */
   --font-display: "Bricolage Grotesque Variable", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
 
-  /* Thang chữ (tỉ lệ ~1.25) */
-  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.035em;
-  --text-h2: clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem);
-  --text-h2--line-height: 1.12;
-  --text-h2--letter-spacing: -0.025em;
-  --text-h3: 1.375rem;
+  /* Thang chữ. Display dùng Bricolage Grotesque, nội dung dùng Be Vietnam Pro. */
+  --text-display-xl: clamp(2.75rem, 1.55rem + 4.9vw, 5.75rem);
+  --text-display-xl--line-height: 0.98;
+  --text-display-xl--letter-spacing: -0.045em;
+  --text-display: clamp(2.375rem, 1.5rem + 3.4vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+  --text-h2: clamp(1.875rem, 1.35rem + 2vw, 3rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: 1.25rem;
   --text-h3--line-height: 1.3;
   --text-h3--letter-spacing: -0.015em;
-  --text-lede: 1.1875rem;
+  --text-lede: 1.125rem;
   --text-lede--line-height: 1.6;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
 
   --radius-sm: 6px;
   --radius-md: var(--radius);
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
 
-  --shadow-soft: 0 1px 2px rgb(11 27 54 / 0.04), 0 4px 16px -4px rgb(11 27 54 / 0.08);
+  --shadow-soft: 0 1px 2px rgb(10 17 36 / 0.04), 0 4px 16px -4px rgb(10 17 36 / 0.08);
+  --shadow-frame: 0 1px 0 rgb(10 17 36 / 0.04), 0 24px 48px -28px rgb(10 17 36 / 0.35);
   --shadow-lift: 0 2px 4px rgb(11 27 54 / 0.04), 0 16px 40px -12px rgb(11 27 54 / 0.18);
 
   --animate-accordion-down: accordion-down 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -296,29 +304,6 @@
   }
 }
 
-/* Trang demo website mẫu (/demo/*): tự quản lý màu, không theo token của KDigital. */
-.kd-demo { color-scheme: light; }
-.kd-demo :is(h1, h2, h3, h4) { color: inherit; }
-
-/* ------------------------------------------------------------------ Landing */
-
-/* Ảnh chụp toàn trang trong khung trình duyệt: hover để cuộn xem cả trang. */
-.lp-shot img {
-  object-fit: cover;
-  object-position: 50% 0%;
-  transition: object-position 4.5s cubic-bezier(0.45, 0, 0.25, 1);
-}
-.group:hover .lp-shot img,
-.group:focus-visible .lp-shot img {
-  object-position: 50% 100%;
-  transition-duration: var(--lp-scroll-duration, 6s);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .group:hover .lp-shot img {
-    object-position: 50% 0%;
-  }
-}
 
 /* In PDF (công cụ /tools/in-pdf): vùng in gắn thẳng vào <body>; khi in chỉ giữ vùng này. */
 .kd-print-area { display: none; }

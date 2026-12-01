@@ -1,58 +1,77 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ImageOff } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import type { TemplateCard as TemplateCardData } from "@/server/content/queries";
-import { formatVnd } from "@/lib/utils";
-import { TemplatePreview } from "./template-preview";
-import { showcase } from "@/features/demos/showcase";
-import { Shot } from "@/features/landing/primitives";
-import { demoHref } from "@/features/demos/showcase";
+import type { TemplateCardData } from "@/server/content/templates";
+import { cn } from "@/lib/utils";
+import { BrowserFrame, PhoneFrame } from "./frames";
+import { templatePriceLabel } from "./price";
 
-/** Thẻ website mẫu: dùng ảnh chụp đầu tiên nếu có, nếu chưa có thì vẽ sơ đồ bố cục. */
-export function TemplateThumb({ template, className }: { template: Pick<TemplateCardData, "slug" | "layout" | "accent" | "images" | "name">; className?: string }) {
-  const image = template.images[0];
-  const shot = showcase[template.slug];
-  if (!image && shot) {
-    return (
-      <div className={`overflow-hidden rounded-lg border border-border ${className ?? ""}`}>
-        <Shot src={shot.image} alt={`Ảnh chụp website mẫu ${template.name}`} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" aspect="aspect-[4/3]" pageHeight={shot.height} />
-      </div>
-    );
-  }
-  if (image) {
-    return (
-      <div className={`relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-surface-2 ${className ?? ""}`}>
-        <Image src={image.url} alt={image.alt || template.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
-      </div>
-    );
-  }
-  return <TemplatePreview layout={template.layout} accent={template.accent} className={className} />;
+/**
+ * Ảnh đại diện của mẫu đặt trên "stage": ảnh desktop trong khung trình duyệt,
+ * ảnh mobile (nếu có) nổi ở góc phải. Không có ảnh thì hiện ô trống có ghi chú — không vẽ ảnh giả.
+ */
+export function TemplateCover({
+  template,
+  sizes,
+  priority = false,
+  showPhone = true,
+  className,
+}: {
+  template: Pick<TemplateCardData, "name" | "cover" | "coverMobile">;
+  sizes: string;
+  priority?: boolean;
+  showPhone?: boolean;
+  className?: string;
+}) {
+  const { cover, coverMobile } = template;
+  return (
+    <div className={cn("relative overflow-hidden rounded-lg bg-stage px-[6%] pt-[6%]", className)}>
+      {cover ? (
+        <BrowserFrame className="rounded-b-none border-b-0">
+          <div className="relative aspect-[16/10] bg-surface-2">
+            <Image src={cover.url} alt={cover.alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+          </div>
+        </BrowserFrame>
+      ) : (
+        <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 rounded-t-lg border border-b-0 border-dashed border-border-strong text-sm text-muted-foreground">
+          <ImageOff className="size-5" aria-hidden />
+          Chưa có ảnh chụp
+        </div>
+      )}
+      {showPhone && cover && coverMobile && (
+        <PhoneFrame className="absolute bottom-[-12%] right-[5%] w-[22%] border-[3px] sm:border-4">
+          <div className="relative aspect-[390/844]">
+            <Image src={coverMobile.url} alt={coverMobile.alt} fill sizes="120px" className="object-cover object-top" />
+          </div>
+        </PhoneFrame>
+      )}
+    </div>
+  );
 }
 
-export function TemplateCard({ template, headingLevel = "h3", showPrice = false }: { template: TemplateCardData; headingLevel?: "h2" | "h3"; showPrice?: boolean }) {
+export function TemplateCard({ template, headingLevel = "h3", priority = false }: { template: TemplateCardData; headingLevel?: "h2" | "h3"; priority?: boolean }) {
   const Heading = headingLevel;
-  const demo = demoHref(template);
   return (
-    <article className="group block">
-      <Link href={`/templates/${template.slug}`} className="block">
-      <TemplateThumb
+    <article className="group relative flex min-w-0 flex-col">
+      <TemplateCover
         template={template}
-        className="transition-[border-color,box-shadow] duration-200 group-hover:border-border-strong group-hover:shadow-soft"
+        priority={priority}
+        sizes="(min-width: 1280px) 400px, (min-width: 640px) 46vw, 92vw"
+        className="transition-[background-color] duration-300 group-hover:bg-[color-mix(in_oklab,var(--stage)_80%,var(--primary)_8%)]"
       />
-      <Badge className="mt-4 bg-surface text-muted-foreground">{template.category.name}</Badge>
-      <Heading className="mt-3 font-semibold text-heading group-hover:text-primary">{template.name}</Heading>
-      </Link>
-      <p className="mt-1 text-sm text-muted-foreground">{template.industry}</p>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{template.summary}</p>
-      {showPrice && (
-        <p className="mt-3 text-sm font-medium text-heading">
-          {template.priceFrom !== null ? `Giá triển khai tham khảo từ ${formatVnd(template.priceFrom)}` : "Báo giá theo yêu cầu"}
-        </p>
-      )}
-      <div className="mt-5 flex flex-wrap items-center gap-3 text-sm font-semibold">
-        <Link href={`/quote?template=${template.slug}`} className="inline-flex min-h-10 items-center rounded-full bg-primary px-4 text-primary-foreground transition-colors hover:bg-primary-hover">Chọn mẫu này</Link>
-        {demo && <a href={demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-primary hover:underline">Xem website mẫu</a>}
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <Heading className="font-display text-xl font-semibold tracking-[-0.02em] text-heading">
+            <Link href={`/templates/${template.slug}`} className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring">
+              {template.name}
+            </Link>
+          </Heading>
+          <p className="mt-1 truncate text-sm text-muted-foreground">
+            {template.category.name} · {template.industry}
+          </p>
+        </div>
+        <p className="max-w-[45%] shrink-0 pt-1 text-right text-sm font-semibold text-heading">{templatePriceLabel(template.priceFrom)}</p>
       </div>
     </article>
   );

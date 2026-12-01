@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/marketing/page-header";
 import { QuoteForm } from "@/features/leads/quote-form";
 import { db } from "@/server/db";
 import { skipDb } from "@/server/content/queries";
+import { getTemplatePriceList } from "@/server/content/templates";
 
 export const metadata: Metadata = {
   title: "Yêu cầu báo giá thiết kế website",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default async function QuotePage({ searchParams }: { searchParams: Promise<{ template?: string; service?: string }> }) {
   const { template, service } = await searchParams;
   const [templates, features, selectedService] = skipDb() ? [[], [], null] : await Promise.all([
-    db.template.findMany({ where: { isPublished: true }, orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: { id: true, slug: true, name: true, priceFrom: true, priceStatus: true } }),
+    getTemplatePriceList(),
     db.optionalFeature.findMany({ where: { isActive: true }, orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: { key: true, name: true, description: true, priceType: true, price: true, priceStatus: true } }),
     service ? db.service.findFirst({ where: { slug: service, isPublished: true }, select: { slug: true, name: true } }) : Promise.resolve(null),
   ]);

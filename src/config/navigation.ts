@@ -33,10 +33,10 @@ export function buildMainNav(serviceItems: NavLink[]): NavEntry[] {
   return [
     { label: "Website mẫu", href: "/templates" },
     { label: "Dịch vụ", href: "/services", items: serviceItems },
-    { label: "Dự án", href: "/projects" },
     { label: "Bảng giá", href: "/pricing" },
+    { label: "Dự án", href: "/projects" },
     { label: "Blog", href: "/blog" },
-    { label: "Liên hệ", href: "/contact" },
+    { label: "Công cụ", href: "/tools" },
   ];
 }
 

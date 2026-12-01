@@ -6,9 +6,10 @@ import { blogCategories, blogPosts, type BlogBlock } from "../src/content/blog";
 import { pricingTiers } from "../src/content/home";
 import { serviceDetails } from "../src/content/service-details";
 import { services } from "../src/content/services";
-import { templates } from "../src/content/templates";
 import { trafficPackages } from "../src/content/traffic";
 import { editorExtensions } from "../src/lib/tiptap/extensions";
+import { seedCatalogExtras } from "./seed-catalog";
+import { seedTemplatesCatalog } from "./seed-templates";
 
 const serviceIconKey: Record<string, string> = {
   "website-design": "layout-template",
@@ -18,14 +19,6 @@ const serviceIconKey: Record<string, string> = {
   maintenance: "wrench",
 };
 
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 
 function blocksToDoc(blocks: BlogBlock[]): JSONContent {
   const text = (t: string) => [{ type: "text", text: t }];
@@ -70,35 +63,8 @@ export async function seedContent(db: PrismaClient) {
     console.log(`Seed: ${services.length} dịch vụ.`);
   }
 
-  if ((await db.templateCategory.count()) === 0 && (await db.template.count()) === 0) {
-    const names = Array.from(new Set(templates.map((t) => t.category)));
-    const cats = new Map<string, string>();
-    for (const [i, name] of names.entries()) {
-      const c = await db.templateCategory.create({ data: { name, slug: slugify(name), sortOrder: i } });
-      cats.set(name, c.id);
-    }
-    for (const [i, t] of templates.entries()) {
-      await db.template.create({
-        data: {
-          slug: t.slug,
-          name: t.name,
-          categoryId: cats.get(t.category)!,
-          industry: t.industry,
-          summary: t.summary,
-          description: t.description,
-          layout: t.layout,
-          accent: t.accent,
-          pages: t.pages,
-          features: t.features,
-          priceFrom: t.priceFrom,
-          demoUrl: t.demoUrl,
-          featured: t.featured,
-          sortOrder: i,
-        },
-      });
-    }
-    console.log(`Seed: ${names.length} danh mục mẫu, ${templates.length} website mẫu.`);
-  }
+  await seedTemplatesCatalog(db);
+  await seedCatalogExtras(db);
 
   if ((await db.blogCategory.count()) === 0 && (await db.blogPost.count()) === 0) {
     const cats = new Map<string, string>();
@@ -154,7 +120,7 @@ export async function seedContent(db: PrismaClient) {
     console.log("Seed: gói giá website & Traffic.");
   }
 
-  if ((await db.siteSetting.count()) === 0) {
+  if (!(await db.siteSetting.findUnique({ where: { key: "contact" }, select: { key: true } }))) {
     await db.siteSetting.create({
       data: { key: "contact", value: { email: "lienhe@kdigital.vn", phone: null, zalo: null, address: null, workingHours: null } },
     });

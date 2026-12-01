@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/section";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { PageHeader } from "@/components/marketing/page-header";
-import { getOptionalFeatures, getTemplates } from "@/server/content/queries";
+import { getOptionalFeatures } from "@/server/content/queries";
+import { getTemplatePriceList } from "@/server/content/templates";
 import { formatVnd } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PricingPage() {
-  const [templates, features] = await Promise.all([getTemplates(), getOptionalFeatures()]);
+  const [templates, features] = await Promise.all([getTemplatePriceList(), getOptionalFeatures()]);
   return <>
     <PageHeader crumbs={[{ label: "Bảng giá", href: "/pricing" }]} title={<>Bảng giá <Hl>thiết kế website</Hl></>} lede="Chọn mẫu website để có mức giá triển khai tham khảo. Báo giá chính thức phụ thuộc nội dung, mức độ tùy chỉnh và chức năng cần sử dụng." actions={<Button asChild size="lg"><Link href="/templates">Xem mẫu website</Link></Button>} />
     <Section>

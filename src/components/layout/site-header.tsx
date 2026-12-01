@@ -11,7 +11,7 @@ import { DesktopNav } from "./desktop-nav";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 
-/** Header công khai — dữ liệu dịch vụ và thông báo lấy từ DB (đã cache). */
+/** Header công khai: logo · điều hướng chính · liên hệ + báo giá. Dữ liệu dịch vụ và thông báo lấy từ DB (đã cache). */
 export async function SiteHeader() {
   const [services, settings] = await Promise.all([getServices(), getSettings()]);
   const serviceItems = toServiceNavItems(services);
@@ -19,15 +19,18 @@ export async function SiteHeader() {
   return (
     <>
       <AnnouncementBar announcement={settings.announcement} />
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
-        <Container className="flex h-[72px] items-center gap-6">
-          <Logo showTagline="responsive" size={54} />
-          <div className="flex-1 xl:flex xl:justify-center">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/80">
+        <Container className="flex h-16 items-center gap-4 lg:gap-8">
+          <Logo size={40} />
+          <div className="min-w-0 flex-1">
             <DesktopNav services={serviceItems} />
           </div>
-          <div className="flex items-center gap-1.5">
-            <ThemeToggle className="hidden xl:inline-flex" />
-            <Button asChild size="sm" className="hidden h-10 rounded-full px-5 sm:inline-flex">
+          <div className="flex items-center gap-1">
+            <Link href="/contact" className="hidden h-10 items-center rounded-md px-3 text-[0.9375rem] font-medium text-foreground transition-colors hover:bg-surface-2 hover:text-heading lg:inline-flex">
+              Liên hệ
+            </Link>
+            <ThemeToggle className="hidden lg:inline-flex" />
+            <Button asChild size="sm" className="ml-1 hidden sm:inline-flex">
               <Link href="/quote">Nhận báo giá</Link>
             </Button>
             <MobileNav services={serviceItems} />

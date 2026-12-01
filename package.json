@@ -12,11 +12,10 @@
     "check": "npm run lint && npm run typecheck && npm run build",
     "test": "tsx --import ./tests/setup.ts --conditions=react-server --test --test-concurrency=1 \"tests/*.test.ts\" \"tests/**/*.test.ts\"",
     "postinstall": "prisma generate && node scripts/copy-pdfjs-assets.mjs",
-    "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy",
+    "db:migrate": "node scripts/repair-migration-names.mjs && prisma migrate dev",
+    "db:deploy": "node scripts/repair-migration-names.mjs && prisma migrate deploy",
     "db:studio": "prisma studio",
-    "db:seed": "prisma db seed",
-    "db:seed:catalog": "tsx prisma/seed-catalog.ts"
+    "db:seed": "prisma db seed"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1173.0",
