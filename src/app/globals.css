@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+/* Dark mode bật bằng class `.dark` trên <html> (xem ThemeScript). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.brand-logo {
+  --brand-mark: #2447f5;
+  --brand-word: #0b1730;
+  --brand-tag: #8190a8;
+}
+
+.dark .brand-logo--auto,
+.brand-logo--dark {
+  --brand-mark: #8299ff;
+  --brand-word: #ffffff;
+  --brand-tag: #b5c3dc;
+}
+
+.brand-logo--light {
+  --brand-word: #0b1730;
+}
+
+.brand-logo--monochrome {
+  --brand-mark: currentColor;
+  --brand-word: currentColor;
+  --brand-tag: currentColor;
+}
+
+/*
+ * KDigital design tokens
+ * Light: nền trung tính, mực trầm và xanh KDigital cho hành động.
+ */
+:root {
+  --background: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f2f4f8;
+  --foreground: #2b3445;
+  --heading: #0b1730;
+  --muted-foreground: #64748b;
+  --border: #e6e9ef;
+  --border-strong: #cfd6e2;
+
+  --primary: #2447f5;
+  --primary-hover: #1939d1;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eaf0ff;
+
+  --navy: #0b1730;
+  --navy-foreground: #e8ecf4;
+
+  --success: #127a52;
+  --danger: #c2362b;
+
+  --ring: #2447f5;
+  --radius: 10px;
+
+  /* Nền xanh rất nhạt tạo nhịp màu giữa các section. */
+  --tint: #f0f4fb;
+
+  /* Màu phụ theo nhóm nội dung (mỗi dịch vụ một màu). fg đủ tương phản cho chữ nhỏ trên nền soft. */
+  --tone-blue: #2447f5;
+  --tone-blue-soft: #e6edff;
+  --tone-teal: #0b8a7f;
+  --tone-teal-soft: #d9f4ef;
+  --tone-amber: #b25e00;
+  --tone-amber-solid: #f5a524;
+  --tone-amber-soft: #fdefd6;
+  --tone-violet: #6a42e0;
+  --tone-violet-soft: #ece6ff;
+  --tone-coral: #d93d4a;
+  --tone-coral-soft: #fde6e7;
+}
+
+.dark {
+  --background: #0a1020;
+  --surface: #10182b;
+  --surface-2: #172239;
+  --foreground: #d4dbea;
+  --heading: #f4f6ff;
+  --muted-foreground: #99a7bd;
+  --border: #26334d;
+  --border-strong: #394966;
+
+  --primary: #8299ff;
+  --primary-hover: #a0b2ff;
+  --primary-foreground: #07112b;
+  --primary-soft: #1b2b5d;
+
+  --navy: #101a33;
+  --navy-foreground: #e8ecf4;
+
+  --success: #3fbf8a;
+  --danger: #f0786e;
+
+  --ring: #8299ff;
+
+  --tint: #111d36;
+
+  --tone-blue: #7d9bff;
+  --tone-blue-soft: #16244a;
+  --tone-teal: #3fd1c1;
+  --tone-teal-soft: #0c2d2b;
+  --tone-amber: #f7b955;
+  --tone-amber-solid: #f5a524;
+  --tone-amber-soft: #33250b;
+  --tone-violet: #a68bff;
+  --tone-violet-soft: #231a46;
+  --tone-coral: #ff8088;
+  --tone-coral-soft: #3a1519;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+  --color-tint: var(--tint);
+  --color-tone-blue: var(--tone-blue);
+  --color-tone-blue-soft: var(--tone-blue-soft);
+  --color-tone-teal: var(--tone-teal);
+  --color-tone-teal-soft: var(--tone-teal-soft);
+  --color-tone-amber: var(--tone-amber);
+  --color-tone-amber-solid: var(--tone-amber-solid);
+  --color-tone-amber-soft: var(--tone-amber-soft);
+  --color-tone-violet: var(--tone-violet);
+  --color-tone-violet-soft: var(--tone-violet-soft);
+  --color-tone-coral: var(--tone-coral);
+  --color-tone-coral-soft: var(--tone-coral-soft);
+
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Font tiêu đề lớn (landing, logo). Có đủ dấu tiếng Việt. */
+  --font-display: "Bricolage Grotesque Variable", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* Thang chữ (tỉ lệ ~1.25) */
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(1.875rem, 1.45rem + 1.7vw, 2.75rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lede: 1.1875rem;
+  --text-lede--line-height: 1.6;
+
+  --radius-sm: 6px;
+  --radius-md: var(--radius);
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-soft: 0 1px 2px rgb(11 27 54 / 0.04), 0 4px 16px -4px rgb(11 27 54 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 27 54 / 0.04), 0 16px 40px -12px rgb(11 27 54 / 0.18);
+
+  --animate-accordion-down: accordion-down 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-accordion-up: accordion-up 180ms ease-in;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    color: var(--heading);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--heading);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Nội dung bài viết (HTML từ Tiptap) — dùng cho trang blog và trình soạn thảo. */
+.kd-prose {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+.kd-prose > * + * { margin-top: 1.1em; }
+.kd-prose h2 { margin-top: 1.8em; font-size: 1.375rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; color: var(--heading); }
+.kd-prose h3 { margin-top: 1.5em; font-size: 1.15rem; font-weight: 600; color: var(--heading); }
+.kd-prose ul { list-style: disc; padding-left: 1.5rem; }
+.kd-prose ol { list-style: decimal; padding-left: 1.5rem; }
+.kd-prose li + li { margin-top: 0.4em; }
+.kd-prose li > p { margin: 0; }
+.kd-prose li::marker { color: var(--muted-foreground); }
+.kd-prose a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.kd-prose strong { font-weight: 600; color: var(--heading); }
+.kd-prose blockquote { border-left: 3px solid var(--primary); padding-left: 1rem; color: var(--muted-foreground); font-style: italic; }
+.kd-prose img { border-radius: 12px; border: 1px solid var(--border); }
+.kd-prose hr { border-color: var(--border); margin: 2em 0; }
+.kd-prose code { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+
+/* Phần nhấn trong tiêu đề (xem components/ui/highlight.tsx). */
+.kd-hl {
+  background-image: linear-gradient(
+    transparent 64%,
+    color-mix(in oklab, var(--tone-amber-solid) 42%, transparent) 64%,
+    color-mix(in oklab, var(--tone-amber-solid) 42%, transparent) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.04em;
+  animation: kd-hl-draw 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both;
+}
+.kd-hl-dark {
+  background-image: linear-gradient(
+    transparent 64%,
+    color-mix(in oklab, var(--primary) 55%, transparent) 64%,
+    color-mix(in oklab, var(--primary) 55%, transparent) 92%,
+    transparent 92%
+  );
+}
+/* Đầu trang con (PageHeader) theo kiểu landing: phần nhấn chỉ đổi màu, không vẽ vệt gạch. */
+.kd-hl-plain .kd-hl {
+  background-image: none;
+  animation: none;
+}
+@keyframes kd-hl-draw {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+/* Lưới chấm trang trí cho hero / đầu trang. */
+.bg-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--primary) 22%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sheet-in-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Trang demo website mẫu (/demo/*): tự quản lý màu, không theo token của KDigital. */
+.kd-demo { color-scheme: light; }
+.kd-demo :is(h1, h2, h3, h4) { color: inherit; }
+
+/* ------------------------------------------------------------------ Landing */
+
+/* Ảnh chụp toàn trang trong khung trình duyệt: hover để cuộn xem cả trang. */
+.lp-shot img {
+  object-fit: cover;
+  object-position: 50% 0%;
+  transition: object-position 4.5s cubic-bezier(0.45, 0, 0.25, 1);
+}
+.group:hover .lp-shot img,
+.group:focus-visible .lp-shot img {
+  object-position: 50% 100%;
+  transition-duration: var(--lp-scroll-duration, 6s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .lp-shot img {
+    object-position: 50% 0%;
+  }
+}
+
+/* In PDF (công cụ /tools/in-pdf): vùng in gắn thẳng vào <body>; khi in chỉ giữ vùng này. */
+.kd-print-area { display: none; }
+@media print {
+  body:has(> .kd-print-area) > *:not(.kd-print-area) { display: none !important; }
+  .kd-print-area { display: block; }
+  .kd-print-page { display: block; width: 100%; height: auto; break-after: page; }
+  @page { margin: 0; }
+}

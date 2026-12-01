@@ -1,0 +1,16 @@
+# PostgreSQL cho môi trường phát triển: docker compose -f docker-compose.dev.yml up -d
+# Cổng mặc định 54329 để không đụng PostgreSQL khác trên máy; đổi bằng KD_DB_PORT (nhớ sửa DATABASE_URL theo).
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kdigital
+      POSTGRES_PASSWORD: kdigital
+      POSTGRES_DB: kdigital
+    ports:
+      - "${KD_DB_PORT:-54329}:5432"
+    volumes:
+      - kdigital-pg:/var/lib/postgresql/data
+volumes:
+  kdigital-pg:
